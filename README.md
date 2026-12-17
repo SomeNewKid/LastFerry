@@ -8,7 +8,7 @@ Last Ferry is a playable film noir street scene and a completed experiment in us
 
 The most useful part of the experiment was the feedback loop between screenshots and code. A screenshot of the passing saloon car revealed a rectangular patch of light ahead of its headlamp. Another showed how the dog's collar slipped out of place when he lowered his head to sniff the pavement. Those small visual clues made it possible to refine the drawing and animation code over successive versions.
 
-The result, version 14, combines a simple side-scrolling world with a surprising amount of movement. Rain sends one pedestrian to the bus shelter while another opens her umbrella. Street lamps come on at dusk. The clock on the quay keeps game time, and the dog falls asleep if you stand still for 30 seconds.
+The result combines a simple side-scrolling world with a surprising amount of movement. Rain sends one pedestrian to the bus shelter while another opens her umbrella. Street lamps come on at dusk. The clock on the quay keeps game time, and the dog falls asleep if you stand still for 30 seconds.
 
 ## Play
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Last Ferry v14 · Noir</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#e4e4e4;display:grid;place-items:center;height:100dvh;font:14px system-ui;user-select:none}
+main{position:relative;width:min(100vw,177.778dvh);aspect-ratio:16/9;overflow:hidden;touch-action:none;container-type:inline-size}
+canvas{width:100%;height:100%;display:block}
+footer{position:absolute;inset:auto 4% 4%;display:flex;align-items:center;gap:2.4cqw;font-size:clamp(10px,1.05cqw,17px)}
+#messageForm{display:flex;gap:6px;flex:1.35;min-width:0}
+#message{flex:1;min-width:0;user-select:text;background:#171717;border:1px solid #dadada5e;color:inherit;border-radius:4px;padding:0 .8em;font:inherit}
+#message:focus{outline:none;border-color:#dddddd}
+#messageForm button{color:#dddddd}
+#track{height:1px;background:#dfdfdf42;flex:.8;position:relative}
+#dot{position:absolute;top:-3px;background:#d7d7d7;width:7px;height:7px;transform:rotate(45deg)}
+button{background:#0b0b0b80;border:1px solid #dadada5e;border-radius:4px;color:inherit;font:inherit;cursor:pointer;padding:.65em .95em;touch-action:none}
+button:hover,button:focus-visible{background:#dadada28;border-color:#dddddd}
+#keys{display:flex;gap:5px;align-items:center}#keys button{font-size:1.3em;padding:.32em .9em}
+#notice{position:absolute;top:7%;width:100%;text-align:center;text-shadow:0 1px 6px #000;opacity:0}
+#layers,#credits{position:absolute;right:4%;bottom:max(13%,4% + 3.6em);width:min(250px,62%);max-height:72%;overflow:auto;border:1px solid #dddddd59;background:#111111f0;padding:12px 16px;box-shadow:0 8px 32px #0006;border-radius:6px;font-size:clamp(12px,1.1cqw,16px)}
+#credits{width:min(39em,92%);line-height:1.7;padding:1.2em 1.6em;user-select:text;overflow-wrap:anywhere}
+#credits a{color:inherit;text-underline-offset:3px}
+#info{border-radius:50%;width:2.6em;height:2.6em;padding:0;flex:none}
+#info b{font:italic bold 1.55em Georgia,serif}
+button[aria-expanded=true]{border-color:#ddd;background:#333}
+#layers label{display:flex;align-items:center;gap:7px;cursor:pointer;padding:5px 0}#layers input{accent-color:#d0d0d0}
+#inspect{font-variant-numeric:tabular-nums;min-width:5.3em}
+.weather:first-child{border:0;margin-top:0;padding-top:0}
+@container(max-width:550px){#keys button{padding:.32em .58em}footer{gap:1.4cqw}button{padding:.55em}#track{flex:.45}}
+.gate{position:absolute;top:-5px;width:9px;height:11px;border:1px solid #dedede;border-bottom:0;border-radius:5px 5px 0 0;transform:translateX(-50%)}
+#enter:disabled{opacity:.48;cursor:default;background:transparent}
+#enter:enabled{background:#dedede;color:#1b1b1b}
+#notice{pointer-events:none;transition:opacity .14s}
+#notice span{display:inline-block;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;background:#0f0f0fe6;border:1px solid #dedede88;padding:.45em .9em;border-radius:4px;font:normal clamp(13px,1.35cqw,22px) system-ui}
+#speech{position:absolute;bottom:52%;transform:translateX(-50%);pointer-events:none;background:#ececec;color:#191919;border-radius:6px;padding:.5em .85em;font:clamp(13px,1.55cqw,24px) Georgia;white-space:nowrap;box-shadow:0 3px 16px #0006}
+#speech::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#ececec}
+::selection{background:#ddd;color:#111}
+.weather{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid #ffffff2b;margin-top:5px;padding-top:4px}
+.weather input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 6px;cursor:pointer;touch-action:none}
+</style>
+<main><canvas aria-label="Use the left and right arrows to walk."></canvas>
+<div id="notice" role="status"><span></span></div>
+<div id="speech" role="status" hidden></div>
+<div id="layers" hidden>
+ <div class="weather" id="musicRow">
+  <label for="musicVolume">Music</label>
+  <input id="musicVolume" type="range" min="0" max="100">
+ </div>
+ <div class="weather" id="soundsRow">
+  <label for="soundsVolume">Sounds</label>
+  <input id="soundsVolume" type="range" min="0" max="100">
+ </div>
+</div>
+<aside id="credits" aria-label="Music attribution" hidden>
+"Night on the Docks - Piano" Kevin MacLeod (incompetech.com)<br>
+Licensed under Creative Commons: By Attribution 4.0 License<br>
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">http://creativecommons.org/licenses/by/4.0/</a>
+</aside>
+<audio id="music" preload="auto"></audio>
+<footer><form id="messageForm" autocomplete="off">
+<input id="message" type="text" aria-label="Message" spellcheck="false" enterkeyhint="send">
+<button type="submit">Submit</button></form>
+<div id="track"><i id="dot"></i></div>
+<div id="keys"><button aria-label="Walk left" data-dir="-1">←</button><button id="enter" aria-label="Enter doorway" disabled>↑</button><button aria-label="Walk right" data-dir="1">→</button></div>
+<button id="inspect" aria-expanded="false" aria-controls="layers" title="Clock, weather and audio" aria-label="Clock, weather and audio">--:--</button>
+<button id="info" aria-expanded="false" aria-controls="credits" aria-label="Music attribution" title="Music attribution"><b>i</b></button></footer>
+</main>
+<script src="vendor/three/three.min.js"></script>
+<script src="config.js"></script><script src="world.js"></script>
+<script src="sounds.js"></script>
+<script src="art.js"></script><script src="street.js"></script><script src="passage.js"></script><script src="walker.js"></script>
+<script src="npc.js"></script><script src="dog.js"></script><script src="pedestrian.js"></script><script src="props.js"></script>
+<script src="cinema.js"></script><script src="items.js"></script><script src="posters.js"></script></html>

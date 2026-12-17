@@ -1,0 +1,29 @@
+// Starting values for a new session. X coordinates use the same world units in every scene.
+const config={
+ start:{scene:'quayside',x:776,facing:1},
+ world:{left:650,length:4200,seed:317,streetSeed:1793,cinemaSeed:1946},
+ environment:{
+  minutes:360,autoTime:true,daySeconds:120,
+  rain:{level:0,auto:true,seconds:30},clouds:{level:0,auto:true,seconds:20},
+  light:3,heavy:9,fadeSeconds:1.5
+ },
+ audio:{music:25,sounds:25,track:null},
+ characters:{
+  dog:{offset:107,state:'sitting',facing:-1,firstSeconds:1.7},
+  umbrella_woman:{scene:'street',x:1810,state:'standing',facing:-1},
+  femme_fatale:{scene:'street',x:3580,state:'standing',facing:-1},
+  ticket_attendant:{fixture:'ticket_booth',state:'seated',facing:-1}
+ },
+ lanes:{rear:600,middle:618,front:636},
+ interactions:{pickup:74,give:100},
+ fixtures:{
+  offices:[975,2905,4515],clock:3415,quayShift:-615,busShelter:3370,
+  marquee:2855,cinemaScale:.75,
+  doors:[
+   ['quayside',3735,'street',1100],
+   ['street',4400,'cinema',780]
+  ]
+ },
+ items:{cinema_ticket:{fixture:'poster_1',owner:null}},
+ traffic:{firstSeconds:1.2,trainX:-250}
+};
